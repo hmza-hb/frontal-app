@@ -1,0 +1,31 @@
+---
+description: Frontal product, stack, and agent operating rules
+alwaysApply: true
+---
+
+# Frontal
+
+Privacy-first AI assistant for Pakistani students, teachers, and professionals. Offline after one local model install. Cloud when online. Roman Urdu + English. No image/video generation.
+
+UI is the first priority. Do not ship a screen whose layout, type, motion, or empty states look unfinished.
+
+## Stack
+
+- Client: Flutter/Dart (Android, iOS, Windows, macOS, Linux)
+- On-device: llama.cpp + GGUF (later)
+- Auth/DB/storage: Supabase (later)
+- Cloud API: FastAPI or Rust, open-weight models (later)
+- Pakistan tools: Python MCP (later)
+- Local data: SQLite/Hive (later)
+
+## This phase
+
+Frontend and project setup only. Screens are visual and navigable. Do not implement real Google auth, model download, inference, payments, or network calls. Mock device info, progress, and replies in memory.
+
+## Agent
+
+- Follow language-specific rules for the files you touch.
+- Never write comments in code. See `no-comments.mdc`.
+- Never commit, push, or open PRs. Print copyable bash in chat. See `git.mdc`.
+- Never invent backend, keys, or fake usage stats.
+- Prefer changing theme tokens over hardcoding colors in widgets.

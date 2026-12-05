@@ -1,0 +1,18 @@
+---
+description: Python conventions for FastAPI and Pakistan MCP servers
+globs: "**/*.py"
+alwaysApply: false
+---
+
+# Python
+
+Applies when `python/` or MCP servers exist. Do not add a backend until that build step starts.
+
+- Python 3.12+. Type-annotate public functions and models. `mypy --strict` when a backend lands.
+- No comments (see `no-comments.mdc`). No docstrings unless a public MCP tool schema requires a description string — that string is interface copy, not a narrative comment.
+- FastAPI: Pydantic v2 models, explicit response types, no wildcard CORS in production.
+- MCP tools: official Python MCP SDK. One tool per concern. Cache results at the tool boundary.
+- No closed-model SDKs as the default path. Open-weight via the app's own API.
+- `ruff` format + lint. Import order: stdlib, third party, local.
+- No `print` for control flow. Raise typed errors.
+- Never log tokens, CNIC, or chat contents in plaintext.

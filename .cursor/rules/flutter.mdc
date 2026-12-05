@@ -1,0 +1,20 @@
+---
+description: Flutter app structure, routing, and widget rules
+globs: "**/*.dart"
+alwaysApply: false
+---
+
+# Flutter
+
+- `MaterialApp.router` + `go_router`. Named routes in one routing file.
+- Widgets from `package:material_ui/material_ui.dart`. `package:flutter/material.dart` is deprecated in this SDK.
+- `NoSplash.splashFactory`. Hover/highlight from palette. No default Material ink splash.
+- Custom controls (button, icon button, composer) over raw `ElevatedButton` / `FloatingActionButton`.
+- Layout with `LayoutBuilder` / constraints. Sidebar persistent ≥ 780px, drawer below.
+- Icons: Lucide via `AppIcon` — never emoji, never colorful Material logos as nav.
+- Font: bundled Inter only. No `google_fonts` runtime fetch.
+- Assets in `assets/`. Declare in `pubspec.yaml`.
+- First-frame background matches canvas so splash does not flash the wrong brightness.
+- Do not add packages for one-liners. New deps must be justified by UI or later stack (go_router is expected).
+- Widget tests pump each screen in light and dark. No golden tests unless asked.
+- Platform folders are generated; do not hand-edit Gradle/Plist unless a feature requires it.

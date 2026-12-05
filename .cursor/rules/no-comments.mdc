@@ -1,0 +1,35 @@
+---
+description: Never write comments in source code
+alwaysApply: true
+---
+
+# No comments in code
+
+Do not write comments in any source file. Names, structure, and types must make intent obvious.
+
+Forbidden in `lib/`, `test/`, `python/`, native project code, and scripts:
+
+- `//` line comments
+- `/* */` block comments
+- `///` and `/** */` doc comments
+- `#` comments in Python, YAML, TOML, Gradle, shell (except shebang `#!/usr/bin/env ...`)
+- `{# #}` or HTML `<!-- -->`
+- commented-out code
+- TODO/FIXME/XXX/HACK in code
+- section banners (`// --- Widgets ---`)
+
+Allowed:
+
+- License text required by a third-party font or package, in its own `LICENSE` file
+- Cursor rules and docs in `.cursor/` and `README.md`
+
+```dart
+// BAD
+/// Primary canvas color
+final Color canvas; // near black
+
+// GOOD
+final Color canvas;
+```
+
+If a comment feels necessary, rename the symbol or split the function instead.
