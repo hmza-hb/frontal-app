@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html spellcheck="false">
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="Frontal is a privacy-first AI assistant for Pakistani students, teachers, and professionals.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Frontal">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <title>Frontal</title>
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #0A0A0A;
+    }
+    ::-webkit-spelling-error {
+      text-decoration: none;
+    }
+    ::spelling-error {
+      text-decoration: none;
+    }
+  </style>
+  <script>
+    (function () {
+      function quiet(node) {
+        if (!node || node.nodeType !== 1 || !node.setAttribute) return;
+        node.setAttribute("spellcheck", "false");
+        node.setAttribute("autocorrect", "off");
+        node.setAttribute("autocomplete", "off");
+        node.setAttribute("autocapitalize", "off");
+      }
+      function scan(root) {
+        quiet(root);
+        if (root.querySelectorAll) root.querySelectorAll("*").forEach(quiet);
+      }
+      const watch = new MutationObserver(function (records) {
+        for (const record of records) {
+          if (record.type === "attributes") {
+            quiet(record.target);
+            continue;
+          }
+          record.addedNodes.forEach(scan);
+        }
+      });
+      watch.observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+        attributes: true,
+        attributeFilter: ["spellcheck", "contenteditable"],
+      });
+      scan(document.documentElement);
+    })();
+  </script>
+</head>
+<body>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
