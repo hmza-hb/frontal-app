@@ -1,0 +1,40 @@
+---
+description: Doubao x Linear UI language. No AI-default chrome.
+globs: "**/*.dart"
+alwaysApply: false
+---
+
+# UI
+
+Frontal chat follows Grok’s layout: circular header buttons, centered logo empty state, pill composer, full-screen sidebar. Auth and setup stay Linear-clean. Black/white/gray only in the default palette.
+
+## Must
+
+- Sidebar + thread + composer. Composer is the focal point on empty chat.
+- Hierarchy from type size, weight, and ink — not from cards.
+- Hairline separators (`palette.border`). Elevation from surface steps, not shadows.
+- Auth/setup: radius 4–8 on controls. Chat: Grok radii — circular header buttons, ~28 on composer, pills on suggestion chips.
+- Motion 100–180ms ease-out. Color, opacity, width. No bounce, no hover-scale, no glow pulse.
+- Real edge states: empty, loading, error, long names, overflow, permission copy.
+- Roman Urdu + English in sample copy. Messy realistic data, not round marketing numbers.
+- Sentence case. Short labels. No uppercase section headers.
+
+## Never
+
+- Indigo/purple gradients, dark glows, blurred halos, dot grids
+- Nested rounded cards, glassmorphism, glowing borders, heavy drop shadows
+- Emoji as icons or nav
+- Roboto, Geist, Plus Jakarta, or random system stacks — use the bundled Inter font (ChatGPT-like UI sans)
+- Cookie-cutter heroes: badge + headline + subtitle + two equal buttons
+- Greeting + summary card + quick-action row + recent list as a home stack
+- Equal-weight grids, decorative chips that do not filter
+- Copy like "unlock your potential", "seamless", "your AI companion"
+- Material ripples, colorful FABs, floating gradient send buttons
+
+## Chat
+
+- Header: two-line sidebar control left (no filled circle), text “Local” right. Local opens an on-device session like incognito. No title bar.
+- Empty: large faded Frontal logo, then left-aligned suggestion pills, then composer.
+- Desktop: 56px icon rail when collapsed. Expands to the full sidebar; the close control collapses it. Thread rows show a three-dot menu on hover: rename, share, delete. The profile row opens a menu above it (settings, sign out); on the rail the same menu opens beside the avatar. Phone: full-width sidebar. Tapping a chat opens it and closes the sidebar. Long-press a chat for rename, share, and delete. No dimming scrim. One 16px gutter in the expanded sidebar. No nested cards.
+- Assistant: ink on canvas, no bubble. User: modest surface fill. Under user prompts: copy, edit (inline in the bubble with Cancel and Save). Under assistant replies: copy, retry, branch.
+- Composer: filled rounded field, hint “Ask anything”. + opens a compact attach menu (add photo, take photo, attach a file, connect). Cloud/Local chip, Send pill.

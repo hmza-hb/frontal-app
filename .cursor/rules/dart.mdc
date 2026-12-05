@@ -1,0 +1,21 @@
+---
+description: Dart language conventions for Frontal
+globs: "**/*.dart"
+alwaysApply: false
+---
+
+# Dart
+
+- Dart 3. No comments (see `no-comments.mdc`).
+- Import Material from `package:material_ui/material_ui.dart` (Flutter 3.50+). Do not import `package:flutter/material.dart`.
+- `const` constructors wherever possible.
+- `final` fields. No `var` unless the analyzer requires it.
+- Explicit types on public APIs and model fields. Infer locals when obvious.
+- Exhaustive `switch` on enums. No `default` that swallows new values.
+- No `dynamic`, `print`, or `ignore: ` without a one-line justification in the PR bash the user will run — still no comment in code; fix the warning instead.
+- Private widgets (`_Foo`) stay in the file that uses them. Extract a file when reused or past ~200 lines of UI.
+- Controllers own state. Widgets do not call `setState` for app data.
+- Dispose controllers, focus nodes, and animation controllers.
+- Null-safe. No `!` on values you did not just check, except `Theme` extensions registered at app root.
+- Formatting: `dart format`. Analyzer: `flutter analyze` clean.
+- Names: `ChatThread`, `openThread`, `_composer`. No abbreviations except `ctx` never — use `context`.

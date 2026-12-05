@@ -1,0 +1,28 @@
+---
+description: Universal theme switching. Default palette is black and white.
+globs: "**/*.dart"
+alwaysApply: false
+---
+
+# Theme
+
+Every color, radius, and duration comes from the theme system. Screens never pick a hex.
+
+## Rules
+
+- Read `AppPalette` via `Theme.of(context).extension<AppPalette>()!` (or the project helper).
+- Register palettes in one place. Switching themes must recolor the whole app, including splash, auth, setup, chat, dialogs, and system overlays.
+- Default palette is monochrome: black, white, and shades. Accent equals inverse ink, not a brand hue.
+- Future palettes plug in by adding an `AppPalette` — do not branch on palette id inside widgets.
+- Support light, dark, and system. Persist the choice when storage exists; in memory is fine until then.
+- Animate theme changes with `AnimatedTheme` (~160ms). Do not flash a white frame on dark launch.
+- Status colors (ok/warn/danger) live on the palette as semantic tokens, used only for state — never as decoration.
+
+```dart
+Wrong:  color: Color(0xFF111111)
+Wrong:  color: Colors.black
+Wrong:  if (paletteId == 'forest') color = Color(0xFF0B3)
+
+Right:  color: palette.ink
+Right:  color: palette.surface
+```

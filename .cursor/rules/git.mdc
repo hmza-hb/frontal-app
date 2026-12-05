@@ -1,0 +1,38 @@
+---
+description: Never commit, push, or open PRs; give copyable bash
+alwaysApply: true
+---
+
+# Git and GitHub
+
+Never run `git commit`, `git push`, `gh pr create`, `gh pr merge`, or any command that creates commits, publishes branches, or opens/approves PRs. Never request git write or GitHub auth to do those things. Never amend, rebase onto remote, or force-push.
+
+The user runs git and GitHub themselves.
+
+When they ask to commit, push, or open a PR, do the read-only inspection (`git status`, `git diff`, `git log`), then print a single copyable bash block they can paste. Do not run it.
+
+```bash
+git add -A
+git commit -m "$(cat <<'EOF'
+Subject line in this repo's style.
+
+EOF
+)"
+git status
+```
+
+Push / PR example:
+
+```bash
+git push -u origin HEAD
+gh pr create --title "Title" --body "$(cat <<'EOF'
+## Summary
+- ...
+
+## Test plan
+- ...
+EOF
+)"
+```
+
+Never skip hooks (`--no-verify`). Never put secrets in the command.

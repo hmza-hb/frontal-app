@@ -1,0 +1,5 @@
+[tools]
+flutter = "3.50.1"
+
+[env]
+CHROME_EXECUTABLE = "/usr/bin/google-chrome-stable"
